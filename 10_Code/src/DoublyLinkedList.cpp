@@ -68,7 +68,7 @@ DLX::DLX(std::vector<std::vector<int>>& matrix, bool isSudokuFlag){
     //  save a copy of input matrix here
     inputMatrix = matrix;
     //  save the input matrix itself here
-    ptrOutputMatrix = &matrix;
+    ptrOutputMatrix = &inputMatrix;
 
     //  create column headers
     DLXNode* prev = header;
@@ -150,7 +150,7 @@ DLX::DLX(std::vector<int>& unformattedMatrix, bool isSudokuFlag){
     //  save a copy of input matrix here
     inputMatrix = matrix;
     //  save the input matrix itself here
-    ptrOutputMatrix = &matrix;
+    ptrOutputMatrix = &inputMatrix;
 
     //  create column headers
     DLXNode* prev = header;
@@ -342,13 +342,11 @@ void DLX::solveSudokuCover(int searchDepth){
             //  save the first valid solution in output matrix
             saveOutputMatrix();
 
-            //  then print the possible sudoku solution
-            printSolution();
         }
         //  if at least two valid solutions are found, sudoku is underdefined and only one solution will be given out
         else if(numValidSolutions > 1){
             skipOtherSolutions = true;
-            printSolution();
+
         }
         return;
     }
@@ -401,6 +399,18 @@ void DLX::solveSudokuCover(int searchDepth){
     */
 
     return;
+}
+
+const std::vector<std::vector<int>>& DLX::getSolution() const{
+    return inputMatrix;
+}
+
+bool DLX::hasSolution() const{
+    return numValidSolutions > 0;
+}
+
+bool DLX::hasMultipleSolutions() const{
+    return numValidSolutions > 1;
 }
 
 void DLX::addRowConstraint(int i, int j, std::vector<int>& values){

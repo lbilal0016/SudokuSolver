@@ -62,6 +62,15 @@ class DLX{
     //  This method searches for possible solutions for a given sudoku adaption of an exact cover problem
     void solveSudokuCover(int searchDepth);
 
+    //  This method returns the sudoku solution
+    const std::vector<std::vector<int>>& getSolution() const;
+
+    //  This method checks whether the puzzle has a valid solution
+    bool hasSolution() const;
+
+    //  This method checks whether the puzzle is underdefined (has multiple solutions)
+    bool hasMultipleSolutions() const;
+
     //  This method is for adding rows for empty cells
     void addRowConstraint(int i, int j, std::vector<int>& values);
 
@@ -87,8 +96,6 @@ class DLX{
     std::vector<std::vector<int>> inputMatrix;
     //  this pointer is for direct access to the input matrix to overwrite it at the end
     std::vector<std::vector<int>> *ptrOutputMatrix = nullptr;
-    //  this object gets the project directory (folder 10_Code)
-    std::string projectPath = std::filesystem::current_path().string();
     //  This vector keeps sudoku clues to be prioritised by chooseColumn function
     std::vector<DLXNode *> clueSet;
     //  This variable keeps the size of current solution set

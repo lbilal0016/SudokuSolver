@@ -3,8 +3,16 @@
 #include <string>
 #include <filesystem>
 
-#include "sudokuSolver.h"
 #include "DoublyLinkedList.h"
+
+void printSolution(const std::vector<std::vector<int>>& unformattedSolution){
+    for(const auto& row : unformattedSolution){
+        for(int cell : row){
+            std::cout << cell;
+        }
+        std::cout << '\n';
+    }
+}
 
 int main(int argc, char* argv[]){
     //  input argument error handling
@@ -38,16 +46,22 @@ int main(int argc, char* argv[]){
     //  create a dlx solver object with sudoku flag
     DLX dlxSolver(parsedInput, true);
 
-    std::cout << "Sudoku solver started.\n";
-
     // call sudoku solver of dlx class
     dlxSolver.solveSudokuCover(0);
 
-    // After dlx returns its final result, print a last line
-    std::cout << "Sudoku solver terminated with above given results.\nExiting the program ..." << std::endl;
+    //  check inaccurate sudoku puzzles
+    if(!dlxSolver.hasSolution()){
+        std::cerr << "No solutions found.\n";
+        return 2;
+    } else if(dlxSolver.hasMultipleSolutions()){
+        std::cerr << "Warning: Sudoku is underdefined and thus has multiple solutions.\n";
+    }
 
-    // Delete dlxSolver along with all the nodes within
-    dlxSolver.~DLX();
+    //  get solution from the solver
+    const auto& solutionUnformatted = dlxSolver.getSolution();
+
+    //  format and print the solution
+    printSolution(solutionUnformatted);
 
     return 0;
 }
